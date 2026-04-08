@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CosmoCare 🌸</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #ffe0ec, #fff5f8);
+    margin: 0;
+}
+
+header {
+    text-align: center;
+    padding: 20px;
+    background: #ff80ab;
+    color: white;
+}
+
+.container {
+    width: 60%;
+    margin: 30px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+
+h2 {
+    color: #ff4081;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px;
+    width: 100%;
+    background: #ff4081;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #e91e63;
+}
+
+#result {
+    margin-top: 20px;
+    padding: 15px;
+    background: #fce4ec;
+    border-radius: 8px;
+}
+
+.products {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.card {
+    flex: 1 1 45%;
+    background: white;
+    border: 1px solid #ddd;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}
+
+footer {
+    text-align: center;
+    padding: 10px;
+    background: #ff80ab;
+    color: white;
+    margin-top: 30px;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>CosmoCare 💄</h1>
+    <p>Your Smart Beauty & Skincare Assistant ✨</p>
+</header>
+
+<div class="container">
+
+    <h2>🔍 Skin Analysis</h2>
+
+    <label>Skin Type:</label>
+    <select id="skinType">
+        <option value="">--Select--</option>
+        <option value="oily">Oily</option>
+        <option value="dry">Dry</option>
+        <option value="combination">Combination</option>
+        <option value="sensitive">Sensitive</option>
+    </select>
+
+    <label>Skin Concern:</label>
+    <select id="concern">
+        <option value="">--Select--</option>
+        <option value="acne">Acne</option>
+        <option value="darkspots">Dark Spots</option>
+        <option value="aging">Aging</option>
+        <option value="dull">Dull Skin</option>
+    </select>
+
+    <button onclick="analyzeSkin()">Analyze Skin</button>
+
+    <div id="result"></div>
+
+</div>
+
+<footer>
+    🌿 Glow Naturally with CosmoCare
+</footer>
+
+<script>
+function analyzeSkin() {
+    let skinType = document.getElementById("skinType").value;
+    let concern = document.getElementById("concern").value;
+    let result = document.getElementById("result");
+
+    if (!skinType || !concern) {
+        result.innerHTML = "⚠️ Please select both fields!";
+        return;
+    }
+
+    let routine = "";
+    let products = "";
+
+    // Routine logic
+    if (skinType === "oily") {
+        routine += "✔ Gel cleanser<br>✔ Oil-free moisturizer<br>";
+    }
+    if (skinType === "dry") {
+        routine += "✔ Cream cleanser<br>✔ Deep hydration cream<br>";
+    }
+    if (skinType === "combination") {
+        routine += "✔ Balanced face wash<br>✔ Light moisturizer<br>";
+    }
+    if (skinType === "sensitive") {
+        routine += "✔ Gentle cleanser<br>✔ Fragrance-free cream<br>";
+    }
+
+    if (concern === "acne") {
+        routine += "✔ Salicylic acid treatment<br>";
+        products += createCard("Acne Cleanser", "Removes excess oil and prevents pimples");
+        products += createCard("Spot Treatment", "Targets acne quickly");
+    }
+
+    if (concern === "darkspots") {
+        routine += "✔ Vitamin C serum<br>";
+        products += createCard("Vitamin C Serum", "Brightens and removes dark spots");
+        products += createCard("Sunscreen SPF 50", "Prevents pigmentation");
+    }
+
+    if (concern === "aging") {
+        routine += "✔ Retinol night cream<br>";
+        products += createCard("Retinol Cream", "Reduces wrinkles");
+        products += createCard("Anti-aging Serum", "Boosts collagen");
+    }
+
+    if (concern === "dull") {
+        routine += "✔ Exfoliating scrub<br>";
+        products += createCard("Face Scrub", "Removes dead skin");
+        products += createCard("Glow Serum", "Adds brightness");
+    }
+
+    let tips = `
+        💡 Drink water 💧<br>
+        💡 Sleep well 😴<br>
+        💡 Always use sunscreen ☀️
+    `;
+
+    result.innerHTML = `
+        <h3>🌟 Your Routine</h3>
+        ${routine}
+
+        <h3>🧴 Recommended Products</h3>
+        <div class="products">${products}</div>
+
+        <h3>✨ Glow Tips</h3>
+        ${tips}
+    `;
+}
+
+function createCard(title, desc) {
+    return `
+        <div class="card">
+            <h4>${title}</h4>
+            <p>${desc}</p>
+        </div>
+    `;
+}
+</script>
+
+</body>
+</html>
